@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_crypto
+    description: "Capa de limpieza para los datos de criptomonedas"
+    columns:
+      - name: coin_id
+        description: "Clave primaria de la moneda"
+        tests:
+          - unique        # Genérico 1
+          - not_null      # Genérico 2
+          - dbt_expectations.expect_column_to_exist # Expectation 1
+      - name: precio_usd
+        description: "Precio actual en dólares"
+        tests:
+          - not_null      # Genérico 3
+          - dbt_expectations.expect_column_values_to_be_between: # Expectation 2
+              min_value: 0
+      - name: symbol
+        description: "Símbolo de la moneda"
+        tests:
+          - not_null      # Genérico 4
+          - dbt_expectations.expect_column_values_to_be_of_type: # Corregido: agregado "_of"
+              column_type: varchar # Expectation 3
+
+  - name: int_crypto_ranking
+    description: "Transformación intermedia para rankear monedas"
+    columns:
+      - name: ranking_precio
+        description: "Posición de la moneda según su precio"
+        tests:
+          - not_null      # Genérico 5
