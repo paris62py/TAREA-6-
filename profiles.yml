@@ -1,0 +1,22 @@
+# Configuración para conectar dbt con MotherDuck
+config_tarea5:
+  outputs:
+    dev:
+      type: duckdb
+      path: 'md:airbyte_curso'
+      extensions:
+        - motherduck
+  target: dev
+mi_proyecto_cripto:
+  outputs:
+    dev:
+      type: duckdb
+      path: dev.duckdb
+      threads: 1
+
+    prod:
+      type: duckdb
+      path: prod.duckdb
+      threads: 4
+
+  target: dev
